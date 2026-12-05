@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "repository": "router-for-me/models",
-  "commit": "f8956d44a5849d10a5fd09737fca7ff9db0421c2",
+  "repository": "router-for-me/CLIProxyAPI",
+  "commit": "925a45feffcf925e6dc92bbea1c25421d8a07074",
   "sha256": {
     "models.json": "144866f37fe78987d25683e755d084c3f9b49f8506527257b888802cbddc00a7",
-    "codex_client_models.json": "5088dd5ed900cf7a420ba4651af7f747130d6380a7fe23365fd1b02f0ac2ca8c",
+    "codex_client_models.json": "ebd2f99ec1ba83a64fecb778253fd97c264182cc409ad42b85e32fd08b417978",
     "devin_models.json": "79b578e0b7d4b533ca2bb9774a029491a3e8ee5d131eff87ea10073f7c21f5d5"
   }
 }
