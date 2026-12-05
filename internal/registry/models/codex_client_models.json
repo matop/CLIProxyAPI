@@ -151,7 +151,8 @@
       "web_search_provider": "standalone",
       "input_modalities": [
         "text",
-        "image"
+        "image",
+        "audio"
       ],
       "supports_image_detail_original": true,
       "truncation_policy": {
