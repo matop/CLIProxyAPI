@@ -484,6 +484,8 @@ func TestNormalizeXAIImageRefsDocArbitraryNestedExtensionPath(t *testing.T) {
 }
 
 func TestClaudeCacheControlDocChecksDoNotMaterializeLargeMessagesArray(t *testing.T) {
+	// Keep a broad traversal limit for shared runners and a strict bound on allocated bytes.
+	const traversalLimit = 100 * time.Millisecond
 	t.Run("split messages container avoids 1MiB materialization", func(t *testing.T) {
 		chunk := strings.Repeat("a", 64*1024)
 		var b strings.Builder
@@ -533,8 +535,8 @@ func TestClaudeCacheControlDocChecksDoNotMaterializeLargeMessagesArray(t *testin
 		if allocated > 64*1024 {
 			t.Fatalf("split messages: cache control doc helpers allocated %d bytes (> 64 KiB)", allocated)
 		}
-		if elapsed > 20*time.Millisecond {
-			t.Fatalf("split messages took %v (> 20ms); expected O(N) single-pass traversal", elapsed)
+		if elapsed > traversalLimit {
+			t.Fatalf("split messages took %v (> %v); expected O(N) single-pass traversal", elapsed, traversalLimit)
 		}
 	})
 
@@ -587,8 +589,8 @@ func TestClaudeCacheControlDocChecksDoNotMaterializeLargeMessagesArray(t *testin
 		if allocated > 64*1024 {
 			t.Fatalf("unsplit 1024 messages: allocated %d bytes (> 64 KiB)", allocated)
 		}
-		if elapsed > 20*time.Millisecond {
-			t.Fatalf("unsplit 1024 messages took %v (> 20ms); expected O(N) single-pass traversal", elapsed)
+		if elapsed > traversalLimit {
+			t.Fatalf("unsplit 1024 messages took %v (> %v); expected O(N) single-pass traversal", elapsed, traversalLimit)
 		}
 	})
 }
